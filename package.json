@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "@napi-rs/wasm-runtime": "^1.2.7",
-    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
     "@vitest/coverage-v8": "^5.0.0",
     "@vlad-iakovlev/eslint-config": "^2.0.1",
     "eslint": "^10.15.0",
