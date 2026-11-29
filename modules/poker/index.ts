@@ -18,12 +18,12 @@ const createComposer = () => {
       if (senderAdapter.tgChatId === String(ctx.chat.id)) {
         await ctx.replyWithMarkdown(MESSAGES.pokerJoin.duplicateSameChat, {
           disable_notification: true,
-          reply_to_message_id: ctx.message.message_id,
+          reply_parameters: { message_id: ctx.message.message_id },
         })
       } else {
         await ctx.replyWithMarkdown(MESSAGES.pokerJoin.duplicateOtherChat, {
           disable_notification: true,
-          reply_to_message_id: ctx.message.message_id,
+          reply_parameters: { message_id: ctx.message.message_id },
         })
       }
       return
@@ -37,7 +37,7 @@ const createComposer = () => {
     if (adapter.dealsCount > 0) {
       await ctx.replyWithMarkdown(MESSAGES.pokerJoin.alreadyStarted, {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       })
       return
     }
@@ -45,7 +45,7 @@ const createComposer = () => {
     if (adapter.players.length >= 10) {
       await ctx.replyWithMarkdown(MESSAGES.pokerJoin.tooMany, {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       })
       return
     }
@@ -54,7 +54,7 @@ const createComposer = () => {
 
     await ctx.replyWithMarkdown(MESSAGES.pokerJoin.registered, {
       disable_notification: true,
-      reply_to_message_id: ctx.message.message_id,
+      reply_parameters: { message_id: ctx.message.message_id },
     })
   })
 
@@ -67,7 +67,7 @@ const createComposer = () => {
     if (adapter.dealsCount > 0) {
       await ctx.replyWithMarkdown(MESSAGES.pokerStart.alreadyStarted, {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       })
       return
     }
@@ -75,7 +75,7 @@ const createComposer = () => {
     if (adapter.players.length < 2) {
       await ctx.replyWithMarkdown(MESSAGES.pokerStart.tooFew, {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       })
       return
     }
@@ -84,7 +84,7 @@ const createComposer = () => {
 
     await ctx.replyWithMarkdown(MESSAGES.pokerStart.started, {
       disable_notification: true,
-      reply_to_message_id: ctx.message.message_id,
+      reply_parameters: { message_id: ctx.message.message_id },
     })
   })
 
@@ -101,7 +101,7 @@ const createComposer = () => {
         : MESSAGES.pokerStopGroup.cancelled,
       {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       },
     )
   })
