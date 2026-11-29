@@ -81,7 +81,7 @@ const createComposer = () => {
 
     await ctx.replyWithMarkdown(strings.get('hello'), {
       disable_notification: true,
-      reply_to_message_id: ctx.message.message_id,
+      reply_parameters: { message_id: ctx.message.message_id },
     })
   })
 
@@ -123,7 +123,7 @@ const createComposer = () => {
     if (winner?.user.tgUserId === String(ctx.from.id) && Math.random() < 0.1) {
       await ctx.replyWithMarkdown(strings.get('replyForWinner'), {
         disable_notification: true,
-        reply_to_message_id: ctx.message.message_id,
+        reply_parameters: { message_id: ctx.message.message_id },
       })
     }
 
